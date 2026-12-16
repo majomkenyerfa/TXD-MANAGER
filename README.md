@@ -7,6 +7,7 @@ It opens a dictionary, previews every PC texture (including DXT and palettes), a
 ## Install
 
 ```bash
+git clone https://github.com/majomkenyerfa/TXD-MANAGER.git
 ./install.sh
 ```
 
