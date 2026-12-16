@@ -81,8 +81,9 @@ impl App {
     fn new(cc: &eframe::CreationContext<'_>) -> Self {
         apply_theme(&cc.egui_ctx);
         let session = workspace::Session::load();
+        let launched = workspace::launch_file(std::env::args_os().skip(1));
         let restore_file = session.file.clone().filter(|path| path.is_file());
-        let restore_selected = session.selected.clone();
+        let restore_selected = if launched.is_some() { None } else { session.selected.clone() };
         let mut app = Self {
             doc: None,
             selected: None,
@@ -125,7 +126,9 @@ impl App {
             session,
             restore_selected,
         };
-        if let Some(path) = restore_file {
+        if let Some(path) = launched {
+            app.open_path(&path);
+        } else if let Some(path) = restore_file {
             app.open_path(&path);
         }
         app

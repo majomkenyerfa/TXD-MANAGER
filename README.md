@@ -29,7 +29,7 @@ Building needs Rust 1.95 or newer. The first release build compiles wgpu and tak
 
 Preview covers A8R8G8B8, X8R8G8B8, R5G6B5, A1R5G5B5, X1R5G5B5, A4R4G4B4, L8, A8L8, paletted, DXT1, DXT3, and DXT5. The inspector can resize a texture, convert it between those formats, rebuild or clear mipmaps, and change filter, wrap mode, and D3D8/D3D9. Import accepts PNG and JPEG.
 
-Open, save, import, and export use the system file dialog. It starts in the folder of the last TXD you opened. That path, the file, and the selected texture are stored in `$XDG_DATA_HOME/txd-manager/session.json`, or `~/.local/share/txd-manager/session.json`, and the dictionary opens again on the next launch.
+Open, save, import, and export use the system file dialog. It starts in the folder of the last TXD you opened. That path, the file, and the selected texture are stored in `$XDG_DATA_HOME/txd-manager/session.json`, or `~/.local/share/txd-manager/session.json`. The next launch opens that dictionary again, unless a file was passed on the command line or opened from the file manager — that file is opened instead.
 
 Drop a `.txd` onto the window to open it. Drop a PNG onto a selected texture to replace it, or drop one with nothing selected to add it.
 

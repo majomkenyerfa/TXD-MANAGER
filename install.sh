@@ -146,7 +146,8 @@ install_prebuilt() {
 
 install_binary() {
     local source="$1"
-    mkdir -p "$INSTALL_DIR" "$DESKTOP_DIR"
+    local mime_dir="${HOME}/.local/share/mime"
+    mkdir -p "$INSTALL_DIR" "$DESKTOP_DIR" "${mime_dir}/packages"
     install -m 755 "$source" "${INSTALL_DIR}/${NAME}"
     cat >"${DESKTOP_DIR}/${NAME}.desktop" <<EOF
 [Desktop Entry]
@@ -155,16 +156,33 @@ Version=1.0
 Name=TXD Manager
 GenericName=TXD editor
 Comment=Edit GTA RenderWare texture dictionaries
-Exec=${INSTALL_DIR}/${NAME}
+Exec=${INSTALL_DIR}/${NAME} %f
 Terminal=false
 Categories=Graphics;
+MimeType=application/x-renderware-txd;
 StartupNotify=true
 EOF
+    cat >"${mime_dir}/packages/${NAME}.xml" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-renderware-txd">
+    <comment>RenderWare texture dictionary</comment>
+    <glob pattern="*.txd"/>
+  </mime-type>
+</mime-info>
+EOF
+    if have update-mime-database; then
+        update-mime-database "$mime_dir" >/dev/null 2>&1 || true
+    fi
     if have update-desktop-database; then
         update-desktop-database "$DESKTOP_DIR" >/dev/null 2>&1 || true
     fi
+    if have xdg-mime; then
+        xdg-mime default "${NAME}.desktop" application/x-renderware-txd || true
+    fi
     say "Installed ${INSTALL_DIR}/${NAME}"
     say "A TXD Manager entry was added to the application menu."
+    say "Double-clicking a .txd file opens that file."
     case ":${PATH}:" in
         *":${INSTALL_DIR}:"*) ;;
         *) say "Add ${INSTALL_DIR} to PATH if the command is not found from a terminal." ;;
